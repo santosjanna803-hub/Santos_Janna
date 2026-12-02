@@ -1,0 +1,493 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+
+    string choice, patientName, dayChoice, slotChoice;
+
+    // MONDAY
+    string m1 = "Available", m2 = "Available", m3 = "Available";
+    string mpatient1, mpatient2, mpatient3;
+
+    // TUESDAY
+    string t1 = "Available", t2 = "Available", t3 = "Available";
+    string tpatient1, tpatient2, tpatient3;
+
+    // WEDNESDAY
+    string w1 = "Available", w2 = "Available", w3 = "Available";
+    string wpatient1, wpatient2, wpatient3;
+
+    // THURSDAY
+    string th1 = "Available", th2 = "Available", th3 = "Available";
+    string thpatient1, thpatient2, thpatient3;
+
+    // FRIDAY
+    string f1 = "Available", f2 = "Available", f3 = "Available";
+    string fpatient1, fpatient2, fpatient3;
+
+    // SATURDAY
+    string s1 = "Available", s2 = "Available", s3 = "Available";
+    string spatient1, spatient2, spatient3;
+
+    while (true) {
+
+        cout << "======================================" << endl;
+        cout << " DOCTOR APPOINTMENT SCHEDULING SYSTEM " << endl;
+        cout << "======================================" << endl;
+        cout << "1. Book Appointment" << endl;
+        cout << "2. View Appointment Schedule" << endl;
+        cout << "3. Cancel Appointment" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter Choice: " << endl;
+        cin >> choice;
+
+        // BOOK APPOINTMENT
+        if (choice == "1") {
+
+            cout << "===== SELECT APPOINTMENT DAY =====" << endl;
+            cout << "1. Monday" << endl;
+            cout << "2. Tuesday" << endl;
+            cout << "3. Wednesday" << endl;
+            cout << "4. Thursday" << endl;
+            cout << "5. Friday" << endl;
+            cout << "6. Saturday" << endl;
+            cout << "7. Sunday (No Work)" << endl;
+            cout << "Enter Day Number: " << endl;
+            cin >> dayChoice;
+
+            if (dayChoice == "7") {
+                cout << "Sunday is No Work!" << endl;
+            }
+
+            else if (dayChoice == "1" || dayChoice == "2" ||
+                     dayChoice == "3" || dayChoice == "4" ||
+                     dayChoice == "5" || dayChoice == "6") {
+
+                cout << "Enter Patient Name: " << endl;
+                cin.ignore();
+                getline(cin, patientName);
+
+                cout << "===== APPOINTMENT TIME SLOTS =====" << endl;
+                cout << "1. 9:00 AM - 11:00 AM" << endl;
+                cout << "2. 12:30 PM - 1:30 PM" << endl;
+                cout << "3. 1:30 PM - 3:00 PM" << endl;
+                cout << "Select Slot Number: " << endl;
+                cin >> slotChoice;
+
+                if (slotChoice != "1" && slotChoice != "2" &&
+                    slotChoice != "3") {
+                    cout << "Invalid Slot Number!" << endl;
+                }
+
+                // MONDAY
+                else if (dayChoice == "1") {
+
+                    if (slotChoice == "1" && m1 == "Available") {
+                        m1 = "Booked";
+                        mpatient1 = patientName;
+                        cout << "Monday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "2" && m2 == "Available") {
+                        m2 = "Booked";
+                        mpatient2 = patientName;
+                        cout << "Monday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "3" && m3 == "Available") {
+                        m3 = "Booked";
+                        mpatient3 = patientName;
+                        cout << "Monday Appointment Successfully Booked!" << endl;
+                    }
+                    else {
+                        cout << "Selected Slot is Already Booked!" << endl;
+                    }
+
+                    if (m1 == "Booked" && m2 == "Booked" && m3 == "Booked") {
+                        cout << "MONDAY STATUS: FULLY BOOKED" << endl;
+                    }
+                }
+
+                // TUESDAY
+                else if (dayChoice == "2") {
+
+                    if (slotChoice == "1" && t1 == "Available") {
+                        t1 = "Booked";
+                        tpatient1 = patientName;
+                        cout << "Tuesday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "2" && t2 == "Available") {
+                        t2 = "Booked";
+                        tpatient2 = patientName;
+                        cout << "Tuesday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "3" && t3 == "Available") {
+                        t3 = "Booked";
+                        tpatient3 = patientName;
+                        cout << "Tuesday Appointment Successfully Booked!" << endl;
+                    }
+                    else {
+                        cout << "Selected Slot is Already Booked!" << endl;
+                    }
+
+                    if (t1 == "Booked" && t2 == "Booked" && t3 == "Booked") {
+                        cout << "TUESDAY STATUS: FULLY BOOKED" << endl;
+                    }
+                }
+
+                // WEDNESDAY
+                else if (dayChoice == "3") {
+
+                    if (slotChoice == "1" && w1 == "Available") {
+                        w1 = "Booked";
+                        wpatient1 = patientName;
+                        cout << "Wednesday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "2" && w2 == "Available") {
+                        w2 = "Booked";
+                        wpatient2 = patientName;
+                        cout << "Wednesday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "3" && w3 == "Available") {
+                        w3 = "Booked";
+                        wpatient3 = patientName;
+                        cout << "Wednesday Appointment Successfully Booked!" << endl;
+                    }
+                    else {
+                        cout << "Selected Slot is Already Booked!" << endl;
+                    }
+
+                    if (w1 == "Booked" && w2 == "Booked" && w3 == "Booked") {
+                        cout << "WEDNESDAY STATUS: FULLY BOOKED" << endl;
+                    }
+                }
+
+                // THURSDAY
+                else if (dayChoice == "4") {
+
+                    if (slotChoice == "1" && th1 == "Available") {
+                        th1 = "Booked";
+                        thpatient1 = patientName;
+                        cout << "Thursday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "2" && th2 == "Available") {
+                        th2 = "Booked";
+                        thpatient2 = patientName;
+                        cout << "Thursday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "3" && th3 == "Available") {
+                        th3 = "Booked";
+                        thpatient3 = patientName;
+                        cout << "Thursday Appointment Successfully Booked!" << endl;
+                    }
+                    else {
+                        cout << "Selected Slot is Already Booked!" << endl;
+                    }
+
+                    if (th1 == "Booked" && th2 == "Booked" && th3 == "Booked") {
+                        cout << "THURSDAY STATUS: FULLY BOOKED" << endl;
+                    }
+                }
+
+                // FRIDAY
+                else if (dayChoice == "5") {
+
+                    if (slotChoice == "1" && f1 == "Available") {
+                        f1 = "Booked";
+                        fpatient1 = patientName;
+                        cout << "Friday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "2" && f2 == "Available") {
+                        f2 = "Booked";
+                        fpatient2 = patientName;
+                        cout << "Friday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "3" && f3 == "Available") {
+                        f3 = "Booked";
+                        fpatient3 = patientName;
+                        cout << "Friday Appointment Successfully Booked!" << endl;
+                    }
+                    else {
+                        cout << "Selected Slot is Already Booked!" << endl;
+                    }
+
+                    if (f1 == "Booked" && f2 == "Booked" && f3 == "Booked") {
+                        cout << "FRIDAY STATUS: FULLY BOOKED" << endl;
+                    }
+                }
+
+                // SATURDAY
+                else if (dayChoice == "6") {
+
+                    if (slotChoice == "1" && s1 == "Available") {
+                        s1 = "Booked";
+                        spatient1 = patientName;
+                        cout << "Saturday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "2" && s2 == "Available") {
+                        s2 = "Booked";
+                        spatient2 = patientName;
+                        cout << "Saturday Appointment Successfully Booked!" << endl;
+                    }
+                    else if (slotChoice == "3" && s3 == "Available") {
+                        s3 = "Booked";
+                        spatient3 = patientName;
+                        cout << "Saturday Appointment Successfully Booked!" << endl;
+                    }
+                    else {
+                        cout << "Selected Slot is Already Booked!" << endl;
+                    }
+
+                    if (s1 == "Booked" && s2 == "Booked" && s3 == "Booked") {
+                        cout << "SATURDAY STATUS: FULLY BOOKED" << endl;
+                    }
+                }
+            }
+
+            else {
+                cout << "Invalid Day Number!" << endl;
+            }
+        }
+
+        // VIEW APPOINTMENT SCHEDULE
+        else if (choice == "2") {
+
+            cout << "========== APPOINTMENT SCHEDULE ==========" << endl;
+
+            cout << "MONDAY" << endl;
+            cout << "9:00 AM - 11:00 AM: " << m1 << " " << mpatient1 << endl;
+            cout << "12:30 PM - 1:30 PM: " << m2 << " " << mpatient2 << endl;
+            cout << "1:30 PM - 3:00 PM: " << m3 << " " << mpatient3 << endl;
+
+            if (m1 == "Booked" && m2 == "Booked" && m3 == "Booked") {
+                cout << "FULLY BOOKED" << endl;
+            }
+
+            cout << "TUESDAY" << endl;
+            cout << "9:00 AM - 11:00 AM: " << t1 << " " << tpatient1 << endl;
+            cout << "12:30 PM - 1:30 PM: " << t2 << " " << tpatient2 << endl;
+            cout << "1:30 PM - 3:00 PM: " << t3 << " " << tpatient3 << endl;
+
+            if (t1 == "Booked" && t2 == "Booked" && t3 == "Booked") {
+                cout << "FULLY BOOKED" << endl;
+            }
+
+            cout << "WEDNESDAY" << endl;
+            cout << "9:00 AM - 11:00 AM: " << w1 << " " << wpatient1 << endl;
+            cout << "12:30 PM - 1:30 PM: " << w2 << " " << wpatient2 << endl;
+            cout << "1:30 PM - 3:00 PM: " << w3 << " " << wpatient3 << endl;
+
+            if (w1 == "Booked" && w2 == "Booked" && w3 == "Booked") {
+                cout << "FULLY BOOKED" << endl;
+            }
+
+            cout << "THURSDAY" << endl;
+            cout << "9:00 AM - 11:00 AM: " << th1 << " " << thpatient1 << endl;
+            cout << "12:30 PM - 1:30 PM: " << th2 << " " << thpatient2 << endl;
+            cout << "1:30 PM - 3:00 PM: " << th3 << " " << thpatient3 << endl;
+
+            if (th1 == "Booked" && th2 == "Booked" && th3 == "Booked") {
+                cout << "FULLY BOOKED" << endl;
+            }
+
+            cout << "FRIDAY" << endl;
+            cout << "9:00 AM - 11:00 AM: " << f1 << " " << fpatient1 << endl;
+            cout << "12:30 PM - 1:30 PM: " << f2 << " " << fpatient2 << endl;
+            cout << "1:30 PM - 3:00 PM: " << f3 << " " << fpatient3 << endl;
+
+            if (f1 == "Booked" && f2 == "Booked" && f3 == "Booked") {
+                cout << "FULLY BOOKED" << endl;
+            }
+
+            cout << "SATURDAY" << endl;
+            cout << "9:00 AM - 11:00 AM: " << s1 << " " << spatient1 << endl;
+            cout << "12:30 PM - 1:30 PM: " << s2 << " " << spatient2 << endl;
+            cout << "1:30 PM - 3:00 PM: " << s3 << " " << spatient3 << endl;
+
+            if (s1 == "Booked" && s2 == "Booked" && s3 == "Booked") {
+                cout << "FULLY BOOKED" << endl;
+            }
+
+            cout << "SUNDAY - NO WORK" << endl;
+        }
+
+        // CANCEL APPOINTMENT
+        else if (choice == "3") {
+
+            cout << "\n===== CANCEL APPOINTMENT =====" << endl;
+            cout << "1. Monday" << endl;
+            cout << "2. Tuesday" << endl;
+            cout << "3. Wednesday" << endl;
+            cout << "4. Thursday" << endl;
+            cout << "5. Friday" << endl;
+            cout << "6. Saturday" << endl;
+            cout << "Enter Day Number: " << endl;
+            cin >> dayChoice;
+
+            if (dayChoice == "1" || dayChoice == "2" ||
+                dayChoice == "3" || dayChoice == "4" ||
+                dayChoice == "5" || dayChoice == "6") {
+
+                cout << "\nEnter Slot Number (1-3): ";
+                cin >> slotChoice;
+
+                if (slotChoice != "1" && slotChoice != "2" &&
+                    slotChoice != "3") {
+                    cout << "Invalid Slot Number!" << endl;
+                }
+
+                // MONDAY
+                else if (dayChoice == "1") {
+
+                    if (slotChoice == "1" && m1 == "Booked") {
+                        m1 = "Available";
+                        mpatient1 = "";
+                    }
+                    else if (slotChoice == "2" && m2 == "Booked") {
+                        m2 = "Available";
+                        mpatient2 = "";
+                    }
+                    else if (slotChoice == "3" && m3 == "Booked") {
+                        m3 = "Available";
+                        mpatient3 = "";
+                    }
+                    else {
+                        cout << "No Appointment Found!" << endl;
+                        continue;
+                    }
+
+                    cout << "Monday Appointment Cancelled!" << endl;
+                }
+
+                // TUESDAY
+                else if (dayChoice == "2") {
+
+                    if (slotChoice == "1" && t1 == "Booked") {
+                        t1 = "Available";
+                        tpatient1 = "";
+                    }
+                    else if (slotChoice == "2" && t2 == "Booked") {
+                        t2 = "Available";
+                        tpatient2 = "";
+                    }
+                    else if (slotChoice == "3" && t3 == "Booked") {
+                        t3 = "Available";
+                        tpatient3 = "";
+                    }
+                    else {
+                        cout << "No Appointment Found!" << endl;
+                        continue;
+                    }
+
+                    cout << "Tuesday Appointment Cancelled!" << endl;
+                }
+
+                // WEDNESDAY
+                else if (dayChoice == "3") {
+
+                    if (slotChoice == "1" && w1 == "Booked") {
+                        w1 = "Available";
+                        wpatient1 = "";
+                    }
+                    else if (slotChoice == "2" && w2 == "Booked") {
+                        w2 = "Available";
+                        wpatient2 = "";
+                    }
+                    else if (slotChoice == "3" && w3 == "Booked") {
+                        w3 = "Available";
+                        wpatient3 = "";
+                    }
+                    else {
+                        cout << "No Appointment Found!" << endl;
+                        continue;
+                    }
+
+                    cout << "Wednesday Appointment Cancelled!" << endl;
+                }
+
+                // THURSDAY
+                else if (dayChoice == "4") {
+
+                    if (slotChoice == "1" && th1 == "Booked") {
+                        th1 = "Available";
+                        thpatient1 = "";
+                    }
+                    else if (slotChoice == "2" && th2 == "Booked") {
+                        th2 = "Available";
+                        thpatient2 = "";
+                    }
+                    else if (slotChoice == "3" && th3 == "Booked") {
+                        th3 = "Available";
+                        thpatient3 = "";
+                    }
+                    else {
+                        cout << "No Appointment Found!" << endl;
+                        continue;
+                    }
+
+                    cout << "Thursday Appointment Cancelled!" << endl;
+                }
+
+                // FRIDAY
+                else if (dayChoice == "5") {
+
+                    if (slotChoice == "1" && f1 == "Booked") {
+                        f1 = "Available";
+                        fpatient1 = "";
+                    }
+                    else if (slotChoice == "2" && f2 == "Booked") {
+                        f2 = "Available";
+                        fpatient2 = "";
+                    }
+                    else if (slotChoice == "3" && f3 == "Booked") {
+                        f3 = "Available";
+                        fpatient3 = "";
+                    }
+                    else {
+                        cout << "No Appointment Found!" << endl;
+                        continue;
+                    }
+
+                    cout << "Friday Appointment Cancelled!" << endl;
+                }
+
+                // SATURDAY
+                else if (dayChoice == "6") {
+
+                    if (slotChoice == "1" && s1 == "Booked") {
+                        s1 = "Available";
+                        spatient1 = "";
+                    }
+                    else if (slotChoice == "2" && s2 == "Booked") {
+                        s2 = "Available";
+                        spatient2 = "";
+                    }
+                    else if (slotChoice == "3" && s3 == "Booked") {
+                        s3 = "Available";
+                        spatient3 = "";
+                    }
+                    else {
+                        cout << "No Appointment Found!" << endl;
+                        continue;
+                    }
+
+                    cout << "Saturday Appointment Cancelled!" << endl;
+                }
+            }
+
+            else {
+                cout << "Invalid Day Number!" << endl;
+            }
+        }
+
+        // EXIT
+        else if (choice == "4") {
+            cout << "Thank You for Using the System!" << endl;
+            break;
+        }
+
+        else {
+            cout << "Invalid Choice! Please Try Again." << endl;
+        }
+    }
+
+    return 0;
+}
